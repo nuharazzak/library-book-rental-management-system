@@ -15,7 +15,7 @@ const seedBooks = async ()=>{
             return;
         }
 
-        //insert books into the database
+        
         const insertedBooks = await Book.insertMany(books);
         console.log(`${insertedBooks.length}Books inserted successfully`);
     }

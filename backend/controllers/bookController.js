@@ -1,6 +1,6 @@
 import Book from '../models/Book.js';
 import handleError from '../utils/errorHandler.js';
-
+import { gridFSBucket } from '../config/db.js';
 
 
   //create books
@@ -207,5 +207,147 @@ export const deleteBook = async (req,res)=>{
         return handleError(res,error);
     }
 
+};
+
+// Upload book cover image
+export const uploadBookCover = async (req, res) => {
+    try {
+
+        const { id } = req.params;
+
+        // Check whether the book exists
+        const book = await Book.findById(id);
+
+        if (!book) {
+            return res.status(404).json({
+                success: false,
+                message: 'Book not found'
+            });
+        }
+
+        // Check whether an image was uploaded
+        if (!req.file) {
+            return res.status(400).json({
+                success: false,
+                message: 'Please upload a book cover image'
+            });
+        }
+
+        // Check GridFS availability
+        if (!gridFSBucket) {
+            return res.status(500).json({
+                success: false,
+                message: 'GridFS is not initialized'
+            });
+        }
+
+        // Upload image to GridFS
+        const uploadStream = gridFSBucket.openUploadStream(
+            req.file.originalname,
+            {
+                contentType: req.file.mimetype,
+                metadata: {
+                    bookId: book._id
+                }
+            }
+        );
+
+        uploadStream.end(req.file.buffer);
+
+        // Wait for upload completion
+        await new Promise((resolve, reject) => {
+            uploadStream.on('finish', resolve);
+            uploadStream.on('error', reject);
+        });
+
+        // Save GridFS image ID in Book model
+        book.coverImage = uploadStream.id;
+
+        await book.save();
+
+        return res.status(200).json({
+            success: true,
+            message: 'Book cover uploaded successfully',
+            coverImage: uploadStream.id
+        });
+
+    } catch (error) {
+        return handleError(res, error);
+    }
+};
+
+// Get book cover image from GridFS
+export const getBookCoverImage = async (req, res) => {
+    try {
+
+        const { id } = req.params;
+
+        // Find book
+        const book = await Book.findById(id);
+
+        if (!book) {
+            return res.status(404).json({
+                success: false,
+                message: 'Book not found'
+            });
+        }
+
+        // Check whether book has a cover image
+        if (!book.coverImage) {
+            return res.status(404).json({
+                success: false,
+                message: 'Book cover image not found'
+            });
+        }
+
+        // Check GridFS availability
+        if (!gridFSBucket) {
+            return res.status(500).json({
+                success: false,
+                message: 'GridFS is not initialized'
+            });
+        }
+
+        // Find image metadata in GridFS
+        const files = await gridFSBucket
+            .find({ _id: book.coverImage })
+            .toArray();
+
+        if (!files.length) {
+            return res.status(404).json({
+                success: false,
+                message: 'Image not found in GridFS'
+            });
+        }
+
+        const file = files[0];
+
+        // Set response headers
+        res.set('Content-Type', file.contentType || 'application/octet-stream');
+
+        res.set('Content-Disposition', 'inline');
+
+        // Create download stream
+        const downloadStream = gridFSBucket.openDownloadStream(
+            book.coverImage
+        );
+
+        downloadStream.on('error', (error) => {
+            if (!res.headersSent) {
+                return res.status(500).json({
+                    success: false,
+                    message: 'Error retrieving book cover'
+                });
+            }
+
+            res.destroy(error);
+        });
+
+        // Send image to browser
+        downloadStream.pipe(res);
+
+    } catch (error) {
+        return handleError(res, error);
+    }
 };
 

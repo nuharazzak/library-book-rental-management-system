@@ -77,6 +77,8 @@ export const addToCart = async (req,res)=>{
         }
         await cart.save();
 
+        await cart.populate("items.book");
+
         return res.status(200).json({
             success:true,
             message:'Book added to cart successfully'
@@ -115,6 +117,144 @@ export const getCart = async(req,res)=>{
         return handleError(res,error);
     }
 }
+
+export const updateCartItem = async (req, res) => {
+    try {
+
+        const { bookId } = req.params;
+        const { quantity } = req.body;
+
+        
+        if (!mongoose.isValidObjectId(bookId)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid Book ID"
+            });
+        }
+
+        
+        if (!Number.isInteger(quantity) || quantity < 1) {
+            return res.status(400).json({
+                success: false,
+                message: "Quantity must be a positive integer"
+            });
+        }
+
+        
+        const book = await Book.findById(bookId);
+
+        if (!book) {
+            return res.status(404).json({
+                success: false,
+                message: "Book not found"
+            });
+        }
+
+        
+        if (quantity > book.availableCopies) {
+            return res.status(400).json({
+                success: false,
+                message: `Only ${book.availableCopies} copies are available`
+            });
+        }
+
+       
+        const cart = await Cart.findOne({
+            user: req.user._id
+        });
+
+        if (!cart) {
+            return res.status(404).json({
+                success: false,
+                message: "Cart not found"
+            });
+        }
+
+        const item = cart.items.find(
+            item => item.book.toString() === bookId
+        );
+
+        if (!item) {
+            return res.status(404).json({
+                success: false,
+                message: "Book not found in cart"
+            });
+        }
+
+        
+        item.quantity = quantity;
+
+        await cart.save();
+
+        await cart.populate("items.book");
+
+        return res.status(200).json({
+            success: true,
+            message: "Cart quantity updated successfully",
+            cart
+        });
+
+    } catch (error) {
+        return handleError(res, error);
+    }
+};
+
+export const removeCartItem = async (req, res) => {
+    try {
+
+        const { bookId } = req.params;
+
+        
+        if (!mongoose.isValidObjectId(bookId)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid Book ID"
+            });
+        }
+
+        const cart = await Cart.findOne({
+            user: req.user._id
+        });
+
+        if (!cart) {
+            return res.status(404).json({
+                success: false,
+                message: "Cart not found"
+            });
+        }
+
+        
+        const existingItem = cart.items.find(
+            item => item.book.toString() === bookId
+        );
+
+        if (!existingItem) {
+            return res.status(404).json({
+                success: false,
+                message: "Book not found in cart"
+            });
+        }
+
+        
+        cart.items = cart.items.filter(
+            item => item.book.toString() !== bookId
+        );
+
+        await cart.save();
+
+       
+        await cart.populate("items.book");
+
+        return res.status(200).json({
+            success: true,
+            message: "Book removed from cart successfully",
+            cart
+        });
+
+    } catch (error) {
+        return handleError(res, error);
+    }
+};
 
 
 

@@ -6,7 +6,8 @@ const books = [
         category: "Fiction",
         format: ["Paperback", "E-Book"],
         availableCopies: 8,
-        totalCopies: 10
+        totalCopies: 10,
+        rentalFee: 90
     },
     {
         title: "Harry Potter and the Philosopher's Stone",
@@ -15,7 +16,8 @@ const books = [
         category: "Fiction",
         format: ["Hardcover", "Paperback"],
         availableCopies: 6,
-        totalCopies: 8
+        totalCopies: 8,
+        rentalFee: 170
     },
     {
         title: "The Great Gatsby",
@@ -24,7 +26,8 @@ const books = [
         category: "Fiction",
         format: ["Paperback", "E-Book"],
         availableCopies: 5,
-        totalCopies: 7
+        totalCopies: 7,
+        rentalFee: 900
     },
     {
         title: "Atomic Habits",
@@ -33,7 +36,8 @@ const books = [
         category: "Non-Fiction",
         format: ["Hardcover", "Paperback", "E-Book"],
         availableCopies: 10,
-        totalCopies: 12
+        totalCopies: 12,
+        rentalFee: 670
     },
     {
         title: "Rich Dad Poor Dad",
@@ -42,7 +46,8 @@ const books = [
         category: "Non-Fiction",
         format: ["Paperback", "E-Book"],
         availableCopies: 7,
-        totalCopies: 9
+        totalCopies: 9,
+        rentalFee: 320
     },
     {
         title: "The Power of Now",
@@ -51,7 +56,8 @@ const books = [
         category: "Non-Fiction",
         format: ["Paperback"],
         availableCopies: 4,
-        totalCopies: 6
+        totalCopies: 6,
+        rentalFee: 150
     },
     {
         title: "Clean Code",
@@ -60,7 +66,8 @@ const books = [
         category: "Academic",
         format: ["Hardcover", "E-Book"],
         availableCopies: 5,
-        totalCopies: 7
+        totalCopies: 7,
+        rentalFee: 140
     },
     {
         title: "JavaScript: The Good Parts",
@@ -69,7 +76,8 @@ const books = [
         category: "Academic",
         format: ["Paperback", "E-Book"],
         availableCopies: 6,
-        totalCopies: 8
+        totalCopies: 8,
+        rentalFee: 110
     },
     {
         title: "The Pragmatic Programmer",
@@ -78,7 +86,8 @@ const books = [
         category: "Academic",
         format: ["Hardcover", "Paperback"],
         availableCopies: 3,
-        totalCopies: 5
+        totalCopies: 5,
+        rentalFee: 170
     },
     {
         title: "Introduction to Algorithms",
@@ -87,7 +96,8 @@ const books = [
         category: "Academic",
         format: ["Hardcover"],
         availableCopies: 4,
-        totalCopies: 6
+        totalCopies: 6,
+        rentalFee: 100
     },
     {
         title: "Database System Concepts",
@@ -96,7 +106,8 @@ const books = [
         category: "Academic",
         format: ["Hardcover", "E-Book"],
         availableCopies: 5,
-        totalCopies: 7
+        totalCopies: 7,
+        rentalFee: 120
     },
     {
         title: "Learning React",
@@ -105,7 +116,8 @@ const books = [
         category: "Academic",
         format: ["Paperback", "E-Book"],
         availableCopies: 7,
-        totalCopies: 9
+        totalCopies: 9,
+        rentalFee: 160
     },
     {
         title: "The Adventures of Tintin",
@@ -114,7 +126,8 @@ const books = [
         category: "Comics",
         format: ["Hardcover", "Paperback"],
         availableCopies: 8,
-        totalCopies: 10
+        totalCopies: 10,
+        rentalFee: 158
     },
     {
         title: "Batman: Year One",
@@ -123,7 +136,8 @@ const books = [
         category: "Comics",
         format: ["Paperback", "E-Book"],
         availableCopies: 4,
-        totalCopies: 6
+        totalCopies: 6,
+        rentalFee: 230
     },
     {
         title: "Spider-Man: Blue",
@@ -132,7 +146,8 @@ const books = [
         category: "Comics",
         format: ["Hardcover", "Paperback"],
         availableCopies: 5,
-        totalCopies: 7
+        totalCopies: 7,
+        rentalFee: 340
     },
     {
         title: "Maus",
@@ -141,7 +156,8 @@ const books = [
         category: "Comics",
         format: ["Paperback"],
         availableCopies: 3,
-        totalCopies: 5
+        totalCopies: 5,
+        rentalFee: 190
     },
     {
         title: "Think and Grow Rich",
@@ -150,7 +166,8 @@ const books = [
         category: "Non-Fiction",
         format: ["Paperback", "E-Book"],
         availableCopies: 6,
-        totalCopies: 8
+        totalCopies: 8,
+        rentalFee: 180
     },
     {
         title: "The Hobbit",
@@ -159,7 +176,8 @@ const books = [
         category: "Fiction",
         format: ["Hardcover", "Paperback"],
         availableCopies: 9,
-        totalCopies: 11
+        totalCopies: 11,
+        rentalFee: 350
     },
     {
         title: "Pride and Prejudice",
@@ -168,7 +186,8 @@ const books = [
         category: "Fiction",
         format: ["Paperback", "E-Book"],
         availableCopies: 5,
-        totalCopies: 7
+        totalCopies: 7,
+        rentalFee: 150
     },
     {
         title: "The Lean Startup",
@@ -177,7 +196,8 @@ const books = [
         category: "Non-Fiction",
         format: ["Hardcover", "E-Book"],
         availableCopies: 4,
-        totalCopies: 6
+        totalCopies: 6,
+        rentalFee: 250
     }
 ];
 
