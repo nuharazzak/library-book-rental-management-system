@@ -1,107 +1,53 @@
-# 📚 Library & Book Rental Management System
+# Library & Book Rental Management System 
 
-A full-stack Library and Book Rental Management System built using the MERN stack (MongoDB, Express.js, React.js, and Node.js).
+This is a full-stack Library and Book Rental Management System I developed using the MERN stack as part of a development assignment.
 
-This application allows users to browse books, search and filter the catalog, manage a rental cart, rent books, and track their orders.
+The main goal of this project is to make it easier for users to explore books, search for their favorite titles, add books to a cart, and complete the rental process. Users can also view their rental history and keep track of their orders.
 
-## 🚀 Features
+While building this project, I worked on both the frontend and backend, including authentication, API development, database management, and connecting everything into a working application.
 
-### Authentication
-- User registration and login.
-- Secure password hashing using bcryptjs.
-- JWT-based authentication.
-- Protected routes.
+## What can you do with this application?
 
-### Book Management
-- Browse available books.
-- View detailed book information.
-- Upload and retrieve book cover images using Multer and GridFS.
-- Manage book availability and copies.
+- Create an account and log in securely.
+- Browse available books and view their details.
+- Search for books by title or author.
+- Filter books by category and format.
+- View book cover images.
+- Add books to a shopping cart.
+- Update quantities or remove books from the cart.
+- Rent books through the checkout process.
+- View previous rental orders.
+- Receive email confirmation after placing an order.
 
-### Search and Filters
-- Search books by title and author.
-- Filter books by category.
-- Filter books by format.
-- Pagination support.
+## Technologies I Used
 
-### Shopping Cart
-- Add books to cart.
-- Update book quantities.
-- Remove books from cart.
-- User-specific cart management.
-
-### Rental and Checkout
-- Complete book rental checkout.
-- Generate rental orders.
-- Calculate rental fees and due dates.
-- View rental order history.
-
-### Email Notifications
-- Email confirmation after successful checkout.
-- Nodemailer integration.
-
-## 🛠️ Technologies Used
-
-### Frontend
+**Frontend**
 - React.js
 - Vite
 - Tailwind CSS
 - React Router DOM
 - Axios
 
-### Backend
+**Backend**
 - Node.js
 - Express.js
 - MongoDB
 - Mongoose
-- JSON Web Token (JWT)
+- JWT
 - bcryptjs
 - Multer
 - GridFS
 - Nodemailer
 
-### Development Tools
-- Visual Studio Code
-- Git & GitHub
-- Postman
+## Getting Started
 
-## 📁 Project Structure
+If you want to run this project on your computer, follow the steps below.
 
-```text
-LibraryRentalSystem/
-│
-├── backend/
-│   ├── config/
-│   ├── controllers/
-│   ├── middleware/
-│   ├── models/
-│   ├── routes/
-│   ├── seeds/
-│   ├── utils/
-│   ├── server.js
-│   └── package.json
-│
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── context/
-│   │   ├── pages/
-│   │   ├── services/
-│   │   └── App.jsx
-│   └── package.json
-│
-└── README.md
-```
+### Requirements
 
-## ⚙️ Installation and Setup
+Before getting started, make sure you have installed:
 
-### Prerequisites
-
-Make sure you have installed:
-
-- Node.js
-- npm
+- Node.js and npm
 - MongoDB (local installation or MongoDB Atlas)
 - Git
 
@@ -111,68 +57,63 @@ Make sure you have installed:
 git clone nuharazzak/library-book-rental-management-system
 ```
 
-Navigate to the project folder:
+Move into the project folder:
 
 ```bash
 cd LibraryRentalSystem
 ```
 
-### 2. Backend Setup
+### 2. Set Up the Backend
 
-Navigate to the backend directory:
+Open a terminal and navigate to the backend folder:
 
 ```bash
 cd backend
 ```
 
-Install dependencies:
+Install the required packages:
 
 ```bash
 npm install
 ```
 
-Create a `.env` file inside the backend folder.
-
-Configure your environment variables:
+Create a `.env` file inside the backend folder and add your configuration:
 
 ```env
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_jwt_secret
-
 EMAIL_USER=your_email
 EMAIL_PASS=your_email_app_password
 ```
 
-Replace the example values with your actual configuration.
+Replace these example values with your own credentials.
 
-Start the backend development server:
+Start the backend server:
 
 ```bash
 npm run dev
 ```
 
-The backend server should run at:
+The backend will run at:
 
-```text
-http://localhost:5000
-```
+`http://localhost:5000`
 
-### 3. Frontend Setup
+### 3. Set Up the Frontend
 
-Open another terminal and navigate to the frontend directory:
+Open another terminal and navigate to the frontend folder:
 
 ```bash
 cd frontend
 ```
 
-Install dependencies:
+Install the dependencies:
 
 ```bash
 npm install
 ```
 
-Start the React development server:
+Start the frontend:
 
 ```bash
 npm run dev
@@ -180,60 +121,29 @@ npm run dev
 
 Open the application in your browser:
 
-```text
-http://localhost:5173
-```
+`http://localhost:5173`
 
-## 🔐 Environment Variables
+## Database
 
-The backend requires environment variables for:
+I used MongoDB to manage the application's data, including users, books, shopping carts, and rental orders.
 
-| Variable | Description |
-|---|---|
-| PORT | Backend server port |
-| MONGO_URI | MongoDB connection string |
-| JWT_SECRET | Secret key for JWT authentication |
-| EMAIL_USER | Email address for notifications |
-| EMAIL_PASS | Email app password |
+GridFS is used to store book cover images, allowing the application to upload and retrieve images through the backend.
 
-Never upload your `.env` file to GitHub.
+## A Little About the Development
 
-## 🗄️ Database
+Building this project gave me practical experience working with the MERN stack and understanding how the frontend and backend communicate.
 
-MongoDB is used to store:
+I worked on implementing authentication, designing REST APIs, managing MongoDB data, handling book images, developing cart functionality, and implementing the checkout process.
 
-- User information
-- Book information
-- Shopping cart data
-- Rental orders
+It also helped me improve my problem-solving skills by identifying and fixing issues during development.
 
-MongoDB GridFS is used to store book cover images.
-
-## 🧪 API Testing
-
-Backend API endpoints can be tested using Postman.
-
-Main API modules include:
-
-- Authentication
-- Book Management
-- Cart Management
-- Order Management
-
-## 🔒 Security
-
-- Passwords are encrypted using bcryptjs.
-- JWT authentication protects private routes.
-- Environment variables protect sensitive configuration.
-- User-specific cart and order information is protected.
-
-## 👩‍💻 Author
+## Developer
 
 **Fathima Nooka**
 
-- GitHub: https://github.com/nuharazzak
-- LinkedIn: https://www.linkedin.com/in/fathima-nooka/
+- GitHub: [nuharazzak](https://github.com/nuharazzak)
+- LinkedIn: [Fathima Nooka](https://www.linkedin.com/in/fathima-nooka/)
 
-## 📄 License
+---
 
-This project was developed as a MERN Stack development assignment.
+*Developed as a MERN Stack Library & Book Rental Management System assignment.*
